@@ -1,0 +1,27 @@
+monitoring:
+  intervals:
+    ping: 10s
+    speed: 30m
+    webrtc: 5m
+  targets:
+    ping_hosts:
+      - "8.8.8.8"
+      - "1.1.1.1"
+      - "208.67.222.222"
+    stun_servers:
+      - "stun:stun.l.google.com:19302"
+      - "stun:stun.cloudflare.com:3478"
+    stream_urls:
+      - "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+
+database:
+  host: "localhost"
+  port: 5433
+  database: "network_monitoring"
+  user: "monitor"
+  password: "postgres"
+
+logging:
+  level: "INFO"
+  format: "json"
+  file: "/app/logs/network-monitor.log"
